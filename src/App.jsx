@@ -9,11 +9,25 @@ import './index.css'
 
 function PageLoader() {
   return (
-    <div style={{ padding: 32 }}>
-      <div style={{ height: 24, width: 200, backgroundColor: '#1A1A1F', borderRadius: 8, marginBottom: 16 }} />
-      <div style={{ height: 14, width: 300, backgroundColor: '#1A1A1F', borderRadius: 6, marginBottom: 32 }} />
-      <div style={{ height: 180, backgroundColor: '#111113', borderRadius: 14, border: '1px solid #27272A', marginBottom: 12 }} />
-      <div style={{ height: 120, backgroundColor: '#111113', borderRadius: 14, border: '1px solid #27272A' }} />
+    <div style={{
+      minHeight: '100vh', width: '100%',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+      gap: 22, backgroundColor: '#0A0A0B',
+    }}>
+      <span style={{
+        fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 36,
+        color: '#C9A84C', letterSpacing: '0.5px',
+        animation: 'butler-pulse 1.5s ease-in-out infinite',
+      }}>Butler</span>
+      <div style={{
+        width: 26, height: 26, borderRadius: '50%',
+        border: '2px solid rgba(201,168,76,0.22)', borderTopColor: '#C9A84C',
+        animation: 'butler-spin 0.8s linear infinite',
+      }} />
+      <style>{`
+        @keyframes butler-spin { to { transform: rotate(360deg); } }
+        @keyframes butler-pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+      `}</style>
     </div>
   )
 }
@@ -29,11 +43,7 @@ function AuthInitializer({ children }) {
   }, [initialize])
 
   if (isLoading) {
-    return (
-      <div style={{ minHeight: '100vh', backgroundColor: '#0A0A0B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <PageLoader />
-      </div>
-    )
+    return <PageLoader />
   }
 
   return children

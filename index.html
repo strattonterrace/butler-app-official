@@ -33,6 +33,13 @@
     content="Your errands, handled. A premium concierge membership for Orange County." />
   <meta name="twitter:image" content="https://mybutlerclub.com/og.png" />
   <!-- Fonts are self-hosted (bundled via @fontsource in main.jsx) — no Google CDN. -->
+
+  <!-- Dark base paint so there's no white flash before React/CSS load (index.css
+       overrides for light mode once it's applied). -->
+  <style>
+    html, body { margin: 0; background-color: #0A0A0B; }
+    #root { background-color: #0A0A0B; min-height: 100vh; }
+  </style>
 </head>
 
 <body>
